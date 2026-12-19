@@ -217,7 +217,6 @@ runs:
       if: ${{ inputs.disable_safe_directory != 'true' }}
       shell: bash
       run: |
-        git config --global --add safe.directory "${{ github.workspace }}"
         git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
     - name: Set fork
@@ -313,7 +312,8 @@ runs:
         GITHUB_EVENT_PULL_REQUEST_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
 
     - name: Upload coverage to Codecov
-      run: "${GITHUB_ACTION_PATH}/dist/codecov.sh"
+      run: |
+        "${GITHUB_ACTION_PATH}/dist/codecov.sh"
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       env:
