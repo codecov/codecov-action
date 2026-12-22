@@ -213,6 +213,7 @@ runs:
       run: |
         CC_ACTION_VERSION=$(cat ${GITHUB_ACTION_PATH}/src/version)
         echo -e "\033[0;32m==>\033[0m Running Action version $CC_ACTION_VERSION"
+        echo "CC_EXTENSION_VERSION=$CC_ACTION_VERSION" >> "$GITHUB_ENV"
     - name: Set safe directory
       if: ${{ inputs.disable_safe_directory != 'true' }}
       shell: bash
@@ -331,6 +332,7 @@ runs:
         CC_ENTERPRISE_URL: ${{ inputs.url }}
         CC_ENV: ${{ inputs.env_vars }}
         CC_EXCLUDES: ${{ inputs.exclude }}
+        CC_EXTENSION_NAME: github-actions
         CC_FAIL_ON_ERROR: ${{ inputs.fail_ci_if_error }}
         CC_FILES: ${{ inputs.files }}
         CC_FLAGS: ${{ inputs.flags }}
