@@ -187,6 +187,20 @@ then
 fi
 CC_CLI_ARGS+=( $(write_bool_args CC_DISABLE_TELEM) )
 CC_CLI_ARGS+=( $(write_bool_args CC_VERBOSE) )
+if [ "$CC_CLI_TYPE" == "codecov-cli" ]; then
+  CC_WRAPPER_ID="wrapper-$CC_WRAPPER_VERSION"
+  if [ -n "$CC_EXTENSION_NAME" ]; then
+    CC_WRAPPER_ID="$CC_EXTENSION_NAME"
+    [ -n "$CC_EXTENSION_VERSION" ] && CC_WRAPPER_ID+="-$CC_EXTENSION_VERSION"
+  fi
+  cli_version=$("$CC_COMMAND" --version 2>/dev/null | awk '{print $NF}')
+  IFS=. read -r cli_major cli_minor _ <<< "$cli_version"
+  if [[ ! "$CC_WRAPPER_ID" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$ ]]; then
+    say "$r==>$x Ignoring invalid extension identifier $b$CC_WRAPPER_ID$x"
+  elif [[ "$cli_major" =~ ^[0-9]+$ && "$cli_minor" =~ ^[0-9]+$ ]] && (( cli_major > 11 || (cli_major == 11 && cli_minor >= 4) )); then
+    CC_CLI_ARGS+=( "--wrapper" "$CC_WRAPPER_ID" )
+  fi
+fi
 CC_ARGS=()
 if [ "$CC_RUN_CMD" == "upload-coverage" ]; then
 # Args for create commit
